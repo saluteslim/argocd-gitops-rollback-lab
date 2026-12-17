@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: rollout-demo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/saluteslim/argocd-gitops-rollback-lab.git
+    targetRevision: main
+    path: manifests
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: rollout-lab
+  syncPolicy:
+    automated:
+      selfHeal: true
